@@ -13,7 +13,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       packages: write
 
     env:
@@ -25,12 +25,6 @@ jobs:
 
       - name: Checkout source
         uses: actions/checkout@v4
-
-      - name: Checkout publish
-        uses: actions/checkout@v4
-        with:
-          path: _site
-          ref: publish
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
@@ -85,13 +79,3 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
-
-      # The publish branch is still served by circlone; remove "Checkout publish",
-      # "List" and "Publish" (and _deploy/) after the DNS cutover to the container.
-      - name: List
-        run: ls -al && ls -al ./_site
-
-      - name: Publish
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: chmod +x ./_deploy/deploy.sh && ./_deploy/deploy.sh
