@@ -162,6 +162,9 @@ exclude:
   - README
   - tmp
   - /docs # ignore Minimal Mistakes /docs
+  - Dockerfile
+  - docker
+  - scripts
   - /test # ignore Minimal Mistakes /test
 keep_files:
   - .git

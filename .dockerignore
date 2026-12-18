@@ -1,0 +1,7 @@
+*
+!docker/
+!_site/
+_site/.git
+_site/.gitattributes
+_site/nginx.conf
+_site/web.config
